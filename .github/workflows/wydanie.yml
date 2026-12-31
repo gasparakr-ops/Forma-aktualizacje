@@ -1,0 +1,50 @@
+name: Wydanie
+
+# Gałąź wydanie/vX.Y.Z z plikami w pliki/ (APK, łatki, SHA256SUMS) zamienia się w wydanie vX.Y.Z.
+# Kopia APK jako Forma.apk daje stały link: releases/latest/download/Forma.apk. Gałąź jest potem usuwana.
+on:
+  push:
+    branches: ['wydanie/**']
+
+permissions:
+  contents: write
+
+jobs:
+  wydanie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Sprawdzenie plików i wydanie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#wydanie/}"
+          name="${tag#v}"
+          [[ "$tag" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || { echo "Zła nazwa gałęzi: $GITHUB_REF_NAME"; exit 1; }
+          cd pliki
+          sha256sum -c SHA256SUMS
+          test -f "Forma-$name.apk"
+          cp "Forma-$name.apk" Forma.apk
+          shopt -s nullglob
+          patches=(*.formapatch)
+          {
+            echo "## Forma $name"
+            if [ -f ZMIANY.md ]; then echo; cat ZMIANY.md; fi
+            echo
+            echo "### Jak zainstalować"
+            echo "**Nowa instalacja:** pobierz **Forma.apk** (poniżej) i otwórz ją w telefonie. Instrukcja krok po kroku: [strona główna](https://github.com/$GITHUB_REPOSITORY#instalacja-krok-po-kroku)."
+            echo
+            echo "**Masz Formę 1.5.0 lub nowszą:** w Formie ⚙ **Ustawienia i aktualizacje → Aktualizuj**."
+            echo
+            echo "**Starsza wersja (1.2.0–1.4.x):** pobierz łatkę \`Forma-<Twoja wersja>-do-$name.formapatch\` i w Formie: ⚙ → **Wybierz plik aktualizacji → Zainstaluj**. Dane zostają."
+          } > ../notatki.md
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Wydanie $tag już jest."
+          else
+            gh release create "$tag" Forma.apk "Forma-$name.apk" "${patches[@]}" \
+              --target main --latest --title "Forma $name" --notes-file ../notatki.md
+          fi
+          cd ..
+          git push origin --delete "$GITHUB_REF_NAME"
