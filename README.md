@@ -28,7 +28,7 @@ Forma co kilka godzin sama sprawdza, czy jest nowa wersja, i daje znać powiadom
 
 ## Prywatność
 
-Każdy telefon ma własne, osobne dane – nie ma kont ani serwera, więc nikt inny ich nie widzi. Wszystko, co wpiszesz – treningi, waga, posiłki, leki, wizyty, recepty – zostaje tylko w Twoim telefonie. Forma łączy się z internetem tylko po to, żeby wyszukać produkt w bazie Open Food Facts (kod kreskowy albo nazwa) i sprawdzić numer najnowszej wersji. W ⚙ jest przycisk **Usuń wszystkie dane**.
+Każdy telefon ma własne, osobne dane – nie ma kont ani serwera, więc nikt inny ich nie widzi. Wszystko, co wpiszesz – treningi, waga, posiłki, leki, wizyty, recepty, a także nagrania własnego lektora medytacji – zostaje tylko w Twoim telefonie. Forma łączy się z internetem tylko po to, żeby wyszukać produkt w bazie Open Food Facts (kod kreskowy albo nazwa) i sprawdzić numer najnowszej wersji. W ⚙ jest przycisk **Usuń wszystkie dane**.
 
 Pełna treść: **[polityka prywatności](PRYWATNOSC.md)** (ta sama jest w aplikacji: ⚙ → Polityka prywatności).
 

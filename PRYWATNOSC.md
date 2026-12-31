@@ -8,7 +8,7 @@ Forma to aplikacja do treningów, diety i dobrego samopoczucia. Działa bez kont
 
 ## Jakie dane i gdzie są zapisane
 
-Treningi i serie, maksy, pomiary ciała i waga, posiłki, ustawienia postu, profil (płeć, wiek, wzrost, waga, cel), dziennik nastroju, leki i dawki, wizyty lekarskie, recepty, skierowania i dołączone dokumenty (PDF, zdjęcia). Są zapisane wyłącznie w pamięci aplikacji na tym telefonie. Forma nie zapisuje numeru PESEL.
+Treningi i serie, maksy, pomiary ciała i waga, posiłki, ustawienia postu, profil (płeć, wiek, wzrost, waga, cel), dziennik nastroju, leki i dawki, wizyty lekarskie, recepty, skierowania i dołączone dokumenty (PDF, zdjęcia), a także nagrania własnego lektora medytacji, jeśli je nagrasz. Są zapisane wyłącznie w pamięci aplikacji na tym telefonie. Forma nie zapisuje numeru PESEL.
 
 ## Health Connect
 
@@ -20,7 +20,7 @@ Forma działa bez internetu. Łączy się tylko, gdy: (1) szukasz produktu w baz
 
 ## Uprawnienia
 
-Powiadomienia i alarmy – przypomnienia o poście, lekach, wizytach, recepcie i pomiarach. Kalendarz – tylko gdy dodajesz cały plan treningowy do kalendarza. Skaner kodów działa przez Usługi Google Play – Forma dostaje tylko odczytany kod, nie zdjęcie. Pliki – tylko te, które sam wskażesz albo udostępnisz do Formy.
+Powiadomienia i alarmy – przypomnienia o poście, lekach, wizytach, recepcie i pomiarach. Kalendarz – tylko gdy dodajesz cały plan treningowy do kalendarza. Skaner kodów działa przez Usługi Google Play – Forma dostaje tylko odczytany kod, nie zdjęcie. Pliki – tylko te, które sam wskażesz albo udostępnisz do Formy. Mikrofon – tylko gdy nagrywasz własnego lektora medytacji; nagrania zostają w telefonie i nigdzie nie są wysyłane. Wbudowane głosy lektora są częścią aplikacji i działają bez internetu.
 
 ## Kopie zapasowe
 
